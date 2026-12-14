@@ -98,8 +98,8 @@ Verified on Windows 11 with **Python 3.15.2**:
 ## 1. MCP Servers
 | Server | Source | Startup | Health | Domains | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `excel-mcp-server` | antigravity-app | local-binary | ok | excel | active |
-| `negokaz-excel-mcp` | antigravity-app | npx/uvx (slow-start) | npx | excel | active |
+| `spreadsheet-local-mcp` | antigravity-app | local-binary | ok | excel | active |
+| `spreadsheet-npx-mcp` | antigravity-app | npx/uvx (slow-start) | npx | excel | active |
 ```
 
 ---

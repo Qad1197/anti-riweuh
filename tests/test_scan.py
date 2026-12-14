@@ -21,7 +21,7 @@ class TestAgentHygieneScanner(unittest.TestCase):
         self.tmpdir.cleanup()
 
     def test_mcp_discovery_overlap_npx_and_broken_path(self) -> None:
-        existing_exe = self.home / "excel-mcp-server.exe"
+        existing_exe = self.home / "spreadsheet-local-mcp.exe"
         existing_exe.write_text("stub", encoding="utf-8")
         missing_exe = self.home / "does-not-exist" / "missing-mcp.exe"
 
@@ -31,13 +31,13 @@ class TestAgentHygieneScanner(unittest.TestCase):
             json.dumps(
                 {
                     "mcpServers": {
-                        "excel-mcp-server": {
+                        "spreadsheet-local-mcp": {
                             "command": str(existing_exe),
                             "args": ["stdio"],
                         },
-                        "negokaz-excel-mcp": {
+                        "spreadsheet-npx-mcp": {
                             "command": "cmd",
-                            "args": ["/c", "npx", "--yes", "@negokaz/excel-mcp-server"],
+                            "args": ["/c", "npx", "--yes", "@example/spreadsheet-mcp"],
                         },
                         "broken-local-mcp": {
                             "command": str(missing_exe),
@@ -51,9 +51,9 @@ class TestAgentHygieneScanner(unittest.TestCase):
 
         report = scan.scan_environment(self.home)
         self.assertEqual(len(report["mcp_servers"]), 3)
-        self.assertIn("negokaz-excel-mcp", report["slow_start_mcps"])
+        self.assertIn("spreadsheet-npx-mcp", report["slow_start_mcps"])
         self.assertIn("broken-local-mcp", report["broken_mcps"])
-        self.assertNotIn("excel-mcp-server", report["broken_mcps"])
+        self.assertNotIn("spreadsheet-local-mcp", report["broken_mcps"])
         overlap_domains = [o["domain"] for o in report["overlaps"]]
         self.assertIn("excel", overlap_domains)
 
