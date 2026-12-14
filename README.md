@@ -170,6 +170,22 @@ python -m unittest discover -s tests -v
 
 ---
 
+## Frequently Asked Questions (FAQ)
+
+### How do I reduce MCP token usage in Antigravity, Claude Code, or Cursor?
+Too many active MCP servers inject hundreds of tool definitions into every prompt. Run `python scripts/scan.py --format md` to spot overlapping domains and `npx`/`uvx` slow-start servers, then hibernate seasonal MCPs or keep only one tool per domain.
+
+### How do I fix Agent Skill context budget overflow?
+When installed skills exceed ~80, AI coding agents truncate or drop skills from context. **Anti-Riweuh** groups skill families by prefix (`<prefix>-*`), calculates estimated token usage, and flags near-duplicate `SKILL.md` bodies (`>=65%` Jaccard similarity) and oversized files (`>15 KB`) so you can trim safely.
+
+### How do I disable MCP servers without deleting API keys?
+Instead of deleting entries from `mcp_config.json`, move seasonal MCP servers into a `mcp_config.disabled.json` parking lot (or set `"enabled": false` for managed plugins). Your headers, URLs, and API keys remain preserved for instant reactivation later.
+
+### Does Anti-Riweuh send my config or API keys anywhere?
+No. `scripts/scan.py` runs 100% locally with zero network calls and automatically redacts API keys, tokens, cookies, and authorization headers as `[REDACTED]`.
+
+---
+
 ## Contributing & License
 
 Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
