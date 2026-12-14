@@ -1,4 +1,4 @@
-# Contributing to Agent Hygiene
+# Contributing to Anti-Riweuh
 
 Contributions are welcome! Please keep the project lightweight and true to its core principles:
 

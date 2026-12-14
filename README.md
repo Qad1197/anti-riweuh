@@ -1,4 +1,4 @@
-# Agent Hygiene
+# Anti-Riweuh
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776AB.svg)](https://www.python.org/)
@@ -10,7 +10,7 @@
 
 ---
 
-## Why Agent Hygiene?
+## Why Anti-Riweuh?
 
 Power users of AI coding agents (**Antigravity**, **Claude Code**, **Cursor**) quickly accumulate dozens of MCP servers and hundreds (or thousands) of skills. That causes four silent problems:
 
@@ -19,13 +19,13 @@ Power users of AI coding agents (**Antigravity**, **Claude Code**, **Cursor**) q
 3. **Redundant & Slow Tools:** Duplicate MCP servers (e.g., 3 Excel MCPs or 2 Context MCPs) confuse tool selection, and `npx`/`uvx` servers add startup lag.
 4. **Silent Dead Weight:** Broken local MCP paths, malformed `SKILL.md` files, and near-identical skills under different folder names stay invisible.
 
-**Agent Hygiene** solves this with a **zero-dependency local Python scanner** (`scripts/scan.py`) paired with a strict **4-phase `SKILL.md` workflow**. Instead of making your AI read 100+ files into context, the scanner summarizes everything locally in seconds.
+**Anti-Riweuh** solves this with a **zero-dependency local Python scanner** (`scripts/scan.py`) paired with a strict **4-phase `SKILL.md` workflow**. Instead of making your AI read 100+ files into context, the scanner summarizes everything locally in seconds.
 
 ---
 
-## Comparison: Agent Hygiene vs. Alternatives
+## Comparison: Anti-Riweuh vs. Alternatives
 
-| Capability | Generic Skill Linters | Manual Cleanup | **Agent Hygiene** |
+| Capability | Generic Skill Linters | Manual Cleanup | **Anti-Riweuh** |
 | :--- | :---: | :---: | :---: |
 | **Zero external dependencies (stdlib only)** | Rarely | N/A | **Yes (Python 3.8+)** |
 | **Scans Antigravity, Claude Code & Cursor** | Partial | Manual | **Yes (Auto-detected)** |
@@ -62,7 +62,7 @@ flowchart LR
 - **Broken MCP Health Check:** Detects local MCP binaries/scripts whose executable path no longer exists on disk (`broken-path`).
 - **Functional & Content-Level Overlap Detection:** Flags duplicate MCP domains **and** catches near-duplicate `SKILL.md` bodies (`>=65%` Jaccard similarity) even when folder names differ.
 - **Dead-Weight Skill Detector:** Flags malformed skills (missing YAML frontmatter or `description:`) and oversized `SKILL.md` files (`>15 KB`).
-- **Periodic Hygiene Reminder (`--mark-audited`):** Tracks baseline counts in `~/.agent-hygiene-state.json` and reminds you to re-audit after 14 days or rapid MCP/skill bloat (`+10` skills / `+2` MCPs).
+- **Periodic Hygiene Reminder (`--mark-audited`):** Tracks baseline counts in `~/.anti-riweuh-state.json` and reminds you to re-audit after 14 days or rapid MCP/skill bloat (`+10` skills / `+2` MCPs).
 - **Startup Lag Detection:** Spots `npx`/`uvx`/`bunx` slow-start MCPs when local binary/venv alternatives exist.
 - **Skill Prefix Clustering & Token Estimation:** Groups massive skill families (e.g., `azure-*`, `blender-*`, `remotion-*`) and warns on context budget overflow (`>80` skills).
 - **Hibernate Workflow (`mcp_config.disabled.json`):** Park seasonal MCP servers without deleting their URLs, headers, or API keys.
@@ -85,7 +85,7 @@ Verified on Windows 11 with **Python 3.15.2**:
 ## Sample Output
 
 ```markdown
-# Agent Hygiene Audit Report
+# Anti-Riweuh Audit Report
 
 > **Hygiene Reminder:** Audit recommended (never audited before).
 
@@ -109,19 +109,19 @@ Verified on Windows 11 with **Python 3.15.2**:
 ### Option A — Antigravity / Shared Agents (`~/.agents/skills`)
 
 ```bash
-git clone https://github.com/Qad1197/agent-hygiene.git ~/.agents/skills/agent-hygiene
+git clone https://github.com/Qad1197/anti-riweuh.git ~/.agents/skills/anti-riweuh
 ```
 
 On Windows PowerShell:
 
 ```powershell
-git clone https://github.com/Qad1197/agent-hygiene.git "$env:USERPROFILE\.agents\skills\agent-hygiene"
+git clone https://github.com/Qad1197/anti-riweuh.git "$env:USERPROFILE\.agents\skills\anti-riweuh"
 ```
 
 ### Option B — Claude Code (`~/.claude/skills`)
 
 ```bash
-git clone https://github.com/Qad1197/agent-hygiene.git ~/.claude/skills/agent-hygiene
+git clone https://github.com/Qad1197/anti-riweuh.git ~/.claude/skills/anti-riweuh
 ```
 
 ---
@@ -140,7 +140,7 @@ python scripts/scan.py --format json
 # Show top 20 largest skills
 python scripts/scan.py --top 20
 
-# Record baseline for future drift reminders (~/.agent-hygiene-state.json)
+# Record baseline for future drift reminders (~/.anti-riweuh-state.json)
 python scripts/scan.py --format md --mark-audited
 ```
 
@@ -156,7 +156,7 @@ Once installed as a skill, simply ask your agent:
 
 ## Safety & Privacy Guarantees
 
-- **Read-only by default:** `scripts/scan.py` never alters configs unless you explicitly pass `--mark-audited` (which only writes `~/.agent-hygiene-state.json`).
+- **Read-only by default:** `scripts/scan.py` never alters configs unless you explicitly pass `--mark-audited` (which only writes `~/.anti-riweuh-state.json`).
 - **No network calls:** 100% local execution using Python's standard library.
 - **Secret redaction:** Keys containing `key`, `token`, `secret`, `password`, `authorization`, or `cookie` (plus inline Bearer/query credentials) are redacted as `[REDACTED]` before serialization.
 

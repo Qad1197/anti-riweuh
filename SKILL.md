@@ -1,5 +1,5 @@
 ---
-name: agent-hygiene
+name: anti-riweuh
 description: Audit, deduplicate, and optimize bloated MCP servers, plugins, and Agent Skills across Antigravity, Claude Code, and Cursor. Use when the user asks to audit MCPs or skills, find overlapping or token-heavy tools, fix context budget overflow, clean up unused skills, or hibernate seasonal MCP servers.
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   version: "1.0.0"
 ---
 
-# Agent Hygiene — MCP & Skill Bloat Auditor
+# Anti-Riweuh — MCP & Skill Bloat Auditor
 
 Keep AI coding agents fast, focused, and token-efficient without deleting credentials you might need later.
 

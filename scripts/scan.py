@@ -431,7 +431,7 @@ def evaluate_reminder(
     mcp_count: int,
     now_ts: float | None = None,
 ) -> Dict[str, Any]:
-    state_path = home_dir / ".agent-hygiene-state.json"
+    state_path = home_dir / ".anti-riweuh-state.json"
     state = safe_load_json(state_path)
     current_ts = now_ts if now_ts is not None else time.time()
 
@@ -458,7 +458,7 @@ def evaluate_reminder(
 
 
 def save_audit_state(home_dir: Path, skill_count: int, mcp_count: int) -> None:
-    state_path = home_dir / ".agent-hygiene-state.json"
+    state_path = home_dir / ".anti-riweuh-state.json"
     payload = {
         "last_audited_ts": int(time.time()),
         "skill_count": skill_count,
@@ -498,7 +498,7 @@ def scan_environment(home_dir: Path, top_n: int = 10) -> Dict[str, Any]:
 
 
 def format_markdown(report: Dict[str, Any]) -> str:
-    lines: List[str] = ["# Agent Hygiene Audit Report", ""]
+    lines: List[str] = ["# Anti-Riweuh Audit Report", ""]
     reminder = report.get("reminder", {})
     if reminder.get("due"):
         reasons = ", ".join(reminder.get("reasons", []))
@@ -640,7 +640,7 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument(
         "--mark-audited",
         action="store_true",
-        help="Record current counts and timestamp to ~/.agent-hygiene-state.json.",
+        help="Record current counts and timestamp to ~/.anti-riweuh-state.json.",
     )
     args = parser.parse_args(argv)
 

@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [1.0.0] - 2026-12-14
 
 ### Added
-- Initial release of **Agent Hygiene** (`SKILL.md` + zero-dependency `scripts/scan.py` + `tests/test_scan.py`).
+- Initial release of **Anti-Riweuh** (`SKILL.md` + zero-dependency `scripts/scan.py` + `tests/test_scan.py`).
 - Multi-agent discovery for Antigravity, Claude Code, and Cursor across Windows, macOS, and Linux.
 - Functional MCP domain overlap detection and `npx`/`uvx`/`bunx` slow-start flagging.
 - Broken local MCP executable path verification (`broken-path`).
