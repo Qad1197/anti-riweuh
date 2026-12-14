@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.jpg" alt="Anti-Riweuh" width="100%" /></p>
+
 # Anti-Riweuh
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
